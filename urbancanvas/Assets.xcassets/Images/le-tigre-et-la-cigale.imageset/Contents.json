@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "le-tigre-et-la-cigale.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
