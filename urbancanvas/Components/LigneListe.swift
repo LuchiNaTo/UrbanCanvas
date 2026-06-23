@@ -21,12 +21,12 @@ struct LigneListe: View {
                 Text(oeuvre.nom)
                 Label(oeuvre.localisation.ville, systemImage: "mappin.circle.fill")
                     .foregroundStyle(.textSecondary)
-
+                    .labelIconToTitleSpacing(4)
             }
             Spacer()
         }
         .frame(maxWidth: .infinity)
-        .padding(.horizontal)
+        
     }
     
     init(_ oeuvre: Oeuvre) {
@@ -35,5 +35,5 @@ struct LigneListe: View {
 }
 
 #Preview {
-    LigneListe(MockData.oeuvres[1])
+    LigneListe(MockData.oeuvres[6])
 }
