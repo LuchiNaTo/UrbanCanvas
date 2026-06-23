@@ -97,7 +97,7 @@ enum MockData {
             nom: "La Joconde de Marseille",
             description: "Dans le cadre de l’exposition « La Joconde, exposition immersive » au Palais de la Bourse à Marseille, coproduite par le Grand Palais Immersif et le Musée du Louvre, le MauMA : Musée des arts urbains de Marseille a donné « carte blanche » à l’artiste Kan / DMV pour la réalisation de l’œuvre « La Joconde de Marseille ». Produite et coordonnée par Méta 2, elle est la première représentation urbaine de la célèbre Mona Lisa au sein de la cité phocéenne. En transposant une icône majeure de l’histoire de l’art dans l’espace public, l’œuvre crée un dialogue entre patrimoine classique, culture populaire et street art contemporain.",
             imageName: "joconde-marseille",
-            type: .mural,
+            type: .harlftone,
             condition: "Bonne",
             date: DateHelper(2022, 3, 1),
             auteurID: "kan-dmv",

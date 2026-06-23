@@ -13,6 +13,7 @@ enum ArtStyle: String, CaseIterable, Identifiable, Codable {
     case mural = "Mural"
     case stencil = "Stencil"
     case calligraphie = "Calligraphie"
+    case harlftone = "Harlftone"
     
     var id: String { rawValue }
 }
