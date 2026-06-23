@@ -16,6 +16,10 @@ struct StreetArtList_View: View {
                     LigneListe(oeuvre)
                 }
             }
+            .alignmentGuide(.listRowSeparatorLeading) { _ in
+                return 0
+            }
+            
         }
         .navigationTitle("Liste des Street arts")
         .navigationDestination(for: Oeuvre.self) { oeuvre in
