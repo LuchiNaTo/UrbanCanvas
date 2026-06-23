@@ -11,7 +11,9 @@ struct StreetArtList_View: View {
     let oeuvres : [Oeuvre]
     var body: some View {
         List {
-            
+            ForEach(oeuvres) { oeuvre in
+                LigneListe(oeuvre)
+            }
         }
         .navigationTitle("Liste des Street arts")
     }
