@@ -12,10 +12,15 @@ struct StreetArtList_View: View {
     var body: some View {
         List {
             ForEach(oeuvres) { oeuvre in
-                LigneListe(oeuvre)
+                NavigationLink(value: oeuvre) {
+                    LigneListe(oeuvre)
+                }
             }
         }
         .navigationTitle("Liste des Street arts")
+        .navigationDestination(for: Oeuvre.self) { oeuvre in
+            OeuvreDetaille_View(oeuvre: oeuvre)
+        }
     }
     
     init(_ oeuvres: [Oeuvre]) {

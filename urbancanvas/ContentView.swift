@@ -11,7 +11,13 @@ struct ContentView: View {
     var body: some View {
         VStack {
             TabView {
-                Tab("Street Arts", systemImage: "paintbrush.pointed.fill") {
+                Tab("Oeuvres", systemImage: "photo.artframe.circle") {
+                    NavigationStack {
+                        StreetArtList_View(MockData.oeuvres)
+                    }
+                }
+                
+                Tab("Auteurs", systemImage: "paintbrush.pointed") {
                     NavigationStack {
                         
                     }
