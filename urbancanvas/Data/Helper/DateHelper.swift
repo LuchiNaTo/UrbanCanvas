@@ -22,3 +22,12 @@ func formatDate(_ date: Date) -> String {
             .locale(Locale(identifier: "fr_FR"))
     )
 }
+
+func formatDateMonthYear(_ date: Date) -> String {
+    date.formatted(
+        .dateTime
+            .month(.wide)
+            .year()
+            .locale(Locale(identifier: "fr_FR"))
+    ).localizedCapitalized
+}
