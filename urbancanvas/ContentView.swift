@@ -11,17 +11,28 @@ struct ContentView: View {
     var body: some View {
         VStack {
             TabView {
-                Tab("Oeuvres", systemImage: "photo.artframe.circle") {
-                    NavigationStack {
-                        StreetArtList_View(MockData.oeuvres)
-                    }
-                }
                 
-                Tab("Auteurs", systemImage: "paintbrush.pointed") {
+                Tab {
+                    NavigationStack {
+                        Oeuvres_View(oeuvres: MockData.oeuvres)
+                    }
+                } label: {
+                        Image(systemName: "photo.artframe.circle")
+                            .environment(\.symbolVariants, .none)
+                        Text("Oeuvres")
+                }
+
+                
+                Tab {
                     NavigationStack {
                         
                     }
+                } label: {
+                    Image(systemName: "person.circle")
+                        .environment(\.symbolVariants, .none)
+                    Text("Auteurs")
                 }
+
             }
         }
     }
