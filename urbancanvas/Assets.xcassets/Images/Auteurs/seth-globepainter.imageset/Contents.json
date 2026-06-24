@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "seth-globepainter.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
