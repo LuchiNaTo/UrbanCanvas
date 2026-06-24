@@ -19,7 +19,26 @@ enum MockData {
             origines: "France",
             styleDePredilection: "Pointillisme",
             imageName: nil,
-            siteWeb: nil
+            siteWeb: "https://google.com"
+        ),
+        
+        Auteur(
+            id: "kitsune-jolene",
+            nom: "Kitsune Jolene",
+            age: 34,
+            origines: "Belgique",
+            styleDePredilection: "Mural",
+            imageName: "kitsune-jolene",
+            siteWeb: "https://google.com"
+        ),
+        Auteur(
+            id: "aero",
+            nom: "Aero",
+            age: nil,
+            origines: "France",
+            styleDePredilection: "Aérographe",
+            imageName: "aero",
+            siteWeb: "https://google.com"
         ),
         
         Auteur(
@@ -32,25 +51,6 @@ enum MockData {
             siteWeb: nil
         ),
         
-        Auteur(
-            id: "kitsune-jolene",
-            nom: "Kitsune Jolene",
-            age: 34,
-            origines: "Belgique",
-            styleDePredilection: "Mural",
-            imageName: "kitsune-jolene",
-            siteWeb: nil
-        ),
-        
-        Auteur(
-            id: "aero",
-            nom: "Aero",
-            age: nil,
-            origines: "France",
-            styleDePredilection: "Aérographe",
-            imageName: "aero",
-            siteWeb: nil
-        ),
         
         Auteur(
             id: "jdl",
@@ -69,7 +69,7 @@ enum MockData {
             origines: "USA",
             styleDePredilection: "Stencil",
             imageName: "shepard-fairey",
-            siteWeb: nil
+            siteWeb: "https://google.com"
         )
     ]
     
