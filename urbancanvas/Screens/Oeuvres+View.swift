@@ -36,7 +36,7 @@ struct Oeuvres_View: View {
         Group {
             switch displayMode {
             case .liste:
-                StreetArtList_View(oeuvres: oeuvresFiltrees, selectedFilter: $selectedFilter, isFilterPresented: $isFilterPresented)
+                StreetArtList_View(oeuvres: oeuvresFiltrees)
 
                 
             case .carte:

@@ -18,4 +18,5 @@ struct Oeuvre: Identifiable, Hashable, Codable {
     let date: Date
     let auteurID: String
     let localisation: Localisation
+    var estDecouverte: Bool = false
 }
