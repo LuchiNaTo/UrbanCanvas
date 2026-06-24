@@ -83,8 +83,14 @@ struct OeuvreDetaille_View: View {
                     .frame(height: 150)
                     .clipShape(.rect(cornerRadius: 26))
                     .allowsHitTesting(false)
+                    
+                    Text("Image fournie par MauMA")
+                        .font(.footnote)
+                        .padding(.bottom, 24)
+
                 }
                 .padding(.horizontal, 24)
+                
             }
         }
         .background(Color.bgGray)
