@@ -9,9 +9,26 @@ import SwiftUI
 
 struct StreetArtList_View: View {
     let oeuvres : [Oeuvre]
+    
+    @Binding var selectedFilter: ArtFilter
+    @Binding var isFilterPresented: Bool
+    
+    private var filtres: [ArtFilter] {
+        [.tous] + ArtStyle.allCases.map { .style($0) }
+    }
+    
+    private var oeuvresFiltrees: [Oeuvre] {
+        switch selectedFilter {
+        case .tous:
+            return oeuvres
+        case .style(let style):
+            return oeuvres.filter { $0.type == style }
+        }
+    }
+    
     var body: some View {
         List {
-            ForEach(oeuvres) { oeuvre in
+            ForEach(oeuvresFiltrees) { oeuvre in
                 NavigationLink(value: oeuvre) {
                     LigneListe(oeuvre)
                 }
@@ -21,19 +38,11 @@ struct StreetArtList_View: View {
             }
             
         }
-        .navigationTitle("Liste des Street arts")
-        .navigationDestination(for: Oeuvre.self) { oeuvre in
-            OeuvreDetaille_View(oeuvre: oeuvre)
-        }
-    }
-    
-    init(_ oeuvres: [Oeuvre]) {
-        self.oeuvres = oeuvres
     }
 }
 
 #Preview {
     NavigationStack {
-        StreetArtList_View(MockData.oeuvres)
+        StreetArtList_View(oeuvres: MockData.oeuvres, selectedFilter: .constant(.style(.mural)), isFilterPresented: .constant(false))
     }
 }
