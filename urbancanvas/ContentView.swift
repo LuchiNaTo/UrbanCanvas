@@ -25,7 +25,7 @@ struct ContentView: View {
                 
                 Tab {
                     NavigationStack {
-                        
+                        Auteurs_View(auteurs: MockData.auteurs)
                     }
                 } label: {
                     Image(systemName: "person.circle")
