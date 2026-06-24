@@ -56,6 +56,7 @@ struct SheetOeuvre_View: View {
                 NavigationLink(value: oeuvre) {
                     Image(systemName: "arrow.forward")
                 }
+                .tint(.orangeSecondary)
                 .buttonStyle(.borderedProminent)
 
             }
