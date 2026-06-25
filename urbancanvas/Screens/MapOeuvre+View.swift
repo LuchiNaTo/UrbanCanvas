@@ -34,7 +34,7 @@ struct MapOeuvre_View: View {
                     oeuvre.nom,
                     coordinate: oeuvre.localisation.coordinate
                 )
-                .tint(Color.accentColor)
+                .tint(Color.accent)
                 .tag(oeuvre)
             }
         }
