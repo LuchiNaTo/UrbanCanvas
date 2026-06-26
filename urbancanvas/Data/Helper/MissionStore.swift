@@ -14,12 +14,14 @@ final class MissionStore {
     var mission: Mission = Mission()
     var rapportMission: String?
     
+        // Retrouve les oeuvres de la mission à partir des IDs stockés
     var oeuvresMission: [Oeuvre] {
         mission.oeuvreIDs.compactMap { id in
             oeuvres.first { $0.id == id }
         }
     }
     
+        // Compte uniquement les oeuvres de la mission déjà découvertes
     var progress: Int {
         oeuvresMission.filter { $0.estDecouverte }.count
     }
@@ -32,6 +34,7 @@ final class MissionStore {
         "\(progress) œuvres découvertes sur \(total)"
     }
     
+        // Vérifie que toutes les oeuvres de la mission sont découvertes
     var missionTerminee: Bool {
         total > 0 && progress == total
     }
@@ -40,6 +43,7 @@ final class MissionStore {
         total > 0
     }
     
+        // Vérifie qu’il reste assez d’oeuvres et assez de types différents
     var peutGenererMission: Bool {
         let oeuvresDisponibles = oeuvres.filter { !$0.estDecouverte }
         let typesDisponibles = Set(oeuvresDisponibles.map { $0.type })
@@ -50,19 +54,23 @@ final class MissionStore {
     func genererNouvelleMission() {
         rapportMission = nil
         
+            // Récupère les oeuvres non découvertes dans un ordre aléatoire
         let oeuvresDisponibles = oeuvres
             .filter { !$0.estDecouverte }
             .shuffled()
         
+            // Annule la génération si les conditions minimales ne sont pas remplies
         guard peutGenererMission else {
             mission = Mission()
             rapportMission = "Il n’y a plus assez d’œuvres à découvrir pour générer une nouvelle mission."
             return
         }
         
+            // Choisit un nombre aléatoire d’oeuvres entre 3 et 5 maximum
         let nombreOeuvres = Int.random(in: 3...min(5, oeuvresDisponibles.count))
         var selection: [Oeuvre] = []
         
+            // Sélectionne d’abord des oeuvres avec des auteurs différents
         for oeuvre in oeuvresDisponibles {
             let auteurDejaPresent = selection.contains { $0.auteurID == oeuvre.auteurID }
             
@@ -75,6 +83,7 @@ final class MissionStore {
             }
         }
         
+            // Complète la sélection s’il n’y a pas assez d’auteurs différents
         if selection.count < nombreOeuvres {
             for oeuvre in oeuvresDisponibles {
                 let dejaSelectionnee = selection.contains { $0.id == oeuvre.id }
@@ -89,6 +98,7 @@ final class MissionStore {
             }
         }
         
+            // Remplace une oeuvre si la sélection n’a pas au moins deux types différents
         if Set(selection.map { $0.type }).count < 2,
            let premierType = selection.first?.type,
            let remplacement = oeuvresDisponibles.first(where: { oeuvre in
@@ -98,18 +108,21 @@ final class MissionStore {
             selection[selection.count - 1] = remplacement
         }
         
+            // Crée la mission avec uniquement les IDs des oeuvres sélectionnées
         mission = Mission(
             oeuvreIDs: selection.map { $0.id }
         )
     }
     
     func abandonnerMission() {
+            // Adapte le texte selon le singulier ou le pluriel.
         let mot = progress <= 1 ? "œuvre découverte" : "œuvres découvertes"
         rapportMission = "Mission abandonnée : \(progress) \(mot) sur \(total)."
         mission = Mission()
     }
     
     func marquerCommeDecouverte(_ oeuvre: Oeuvre) {
+            // Retrouve l’oeuvre dans le tableau principal avant de la modifier.
         guard let index = oeuvres.firstIndex(where: { $0.id == oeuvre.id }) else {
             return
         }
