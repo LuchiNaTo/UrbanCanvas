@@ -55,6 +55,16 @@ struct CarteAuteur: View {
                         .padding(.horizontal, 4)
                     
                 }
+            } else {
+                Text("Site indisponible")
+                    .frame(maxWidth: .infinity)
+                    .font(.caption2)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.white)
+                    .padding(.vertical, 6)
+                    .background(.orangeSecondary.secondary)
+                    .clipShape(.rect(cornerRadius: 26))
+                    .padding(.horizontal, 4)
             }
         }
         .padding(12)
