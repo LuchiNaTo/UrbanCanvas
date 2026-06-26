@@ -129,4 +129,20 @@ final class MissionStore {
         
         oeuvres[index].estDecouverte = true
     }
+    
+        // Permet de finir les missions
+    func finirLesMissions() {
+        mission = Mission()
+        rapportMission = nil
+    }
+    
+        // Permet de découvrir à nouveau les oeuvres
+    func resetOeuvresDecouvertes() {
+        for index in oeuvres.indices {
+            oeuvres[index].estDecouverte = false
+        }
+        
+        mission = Mission()
+        rapportMission = nil
+    }
 }

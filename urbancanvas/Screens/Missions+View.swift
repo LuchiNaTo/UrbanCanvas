@@ -20,7 +20,7 @@ struct Missions_View: View {
         }
     }
     
-    // Permet une transition fluide
+        // Permet une transition fluide
     private var screenTransition: AnyTransition {
         .scale.combined(with: .opacity)
     }
@@ -61,33 +61,36 @@ struct Missions_View: View {
     private var ecranDepartView: some View {
         VStack(spacing: 20) {
             
+            Image(systemName: missionStore.peutGenererMission ? "flag.circle.fill" : "exclamationmark.circle.fill")
+                .font(.system(size: 64))
+                .foregroundStyle(missionStore.peutGenererMission ? .accent : .textSecondary)
+            
+            VStack(spacing: 8) {
+                Text(missionStore.peutGenererMission ? "Prêt pour une mission ?" : "Aucune mission disponible")
+                    .font(.title2)
+                    .fontWeight(.bold)
+                
+                Text(
+                    missionStore.peutGenererMission
+                    ? "Découvrez une sélection d'œuvres urbaines choisies pour vous."
+                    : "Il n’y a plus assez d’œuvres disponibles pour générer une nouvelle mission."
+                )
+                .font(.subheadline)
+                .foregroundStyle(.textSecondary)
+                .multilineTextAlignment(.center)
+            }
+            
+            if let rapportMission = missionStore.rapportMission {
+                Text(rapportMission)
+                    .font(.subheadline)
+                    .multilineTextAlignment(.center)
+                    .padding()
+                    .frame(maxWidth: .infinity)
+                    .background(.background)
+                    .clipShape(.rect(cornerRadius: 16))
+            }
+            
             if missionStore.peutGenererMission {
-                Image(systemName: "flag.circle.fill")
-                    .font(.system(size: 64))
-                    .foregroundStyle(.accent.gradient)
-                
-                VStack(spacing: 8) {
-                    Text("Prêt pour une mission ?")
-                        .font(.title2)
-                        .fontWeight(.bold)
-                    
-                    Text("Découvrez une sélection d'œuvres urbaines choisies pour vous.")
-                        .font(.subheadline)
-                        .foregroundStyle(.textSecondary)
-                        .multilineTextAlignment(.center)
-                }
-                
-                // Rapport en cas d'abandon
-                if let rapportMission = missionStore.rapportMission {
-                    Text(rapportMission)
-                        .font(.subheadline)
-                        .multilineTextAlignment(.center)
-                        .padding()
-                        .frame(maxWidth: .infinity)
-                        .background(.background)
-                        .clipShape(.rect(cornerRadius: 16))
-                }
-                
                 Button {
                     withAnimation {
                         missionStore.genererNouvelleMission()
@@ -99,16 +102,18 @@ struct Missions_View: View {
                 }
                 .buttonStyle(.glassProminent)
                 .tint(.orangeSecondary)
-                .disabled(!missionStore.peutGenererMission)
-
-            }
-            
-                        
-            if !missionStore.peutGenererMission {
-                Text("Plus assez d'œuvres disponibles pour générer une mission.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+            } else {
+                Button {
+                    withAnimation {
+                        missionStore.resetOeuvresDecouvertes()
+                    }
+                } label: {
+                    Text("Réinitialiser les œuvres")
+                        .fontWeight(.semibold)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.orangeSecondary)
             }
         }
         .padding()
@@ -176,28 +181,62 @@ struct Missions_View: View {
             
             Divider()
             
-            VStack(spacing: 12) {
-                if missionStore.peutGenererMission {
+            if missionStore.peutGenererMission {
+                VStack(spacing: 12) {
                     Text("Prêt pour la suite ?")
                         .font(.headline)
                         .foregroundStyle(.secondary)
                     
-                    Button {
-                        withAnimation {
-                            missionStore.genererNouvelleMission()
+                    HStack(spacing: 12) {
+                        Button {
+                            withAnimation {
+                                missionStore.finirLesMissions()
+                            }
+                        } label: {
+                            Text("Terminer")
+                                .fontWeight(.semibold)
+                                .frame(maxWidth: .infinity)
                         }
-                    } label: {
-                        Text("Nouvelle mission")
-                            .fontWeight(.semibold)
-                            .frame(maxWidth: .infinity)
+                        .buttonStyle(.bordered)
+                        .tint(.accent)
+                        
+                        Button {
+                            withAnimation {
+                                missionStore.genererNouvelleMission()
+                            }
+                        } label: {
+                            Text("Nouvelle mission")
+                                .fontWeight(.semibold)
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.orangeSecondary)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.orangeSecondary)
-                } else {
+                }
+            } else {
+                VStack(spacing: 16) {
+                    Text("Toutes les missions disponibles sont terminées.")
+                        .font(.headline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                    
                     Text("Il n’y a plus assez d’œuvres disponibles pour générer une nouvelle mission.")
                         .font(.subheadline)
                         .foregroundStyle(.textSecondary)
                         .multilineTextAlignment(.center)
+                    
+                    Button {
+                        withAnimation {
+                            missionStore.finirLesMissions()
+                        }
+                    } label: {
+                        Text("Terminer")
+                            .fontWeight(.semibold)
+                            .frame(maxWidth: .infinity)
+                            
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.orangeSecondary)
                 }
             }
         }
