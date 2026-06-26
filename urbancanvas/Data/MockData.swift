@@ -70,6 +70,55 @@ enum MockData {
             styleDePredilection: "Stencil",
             imageName: "shepard-fairey",
             siteWeb: "https://google.com"
+        ),
+        Auteur(
+            id: "nina-koral",
+            nom: "Nina Koral",
+            age: 29,
+            origines: "France",
+            styleDePredilection: "Mosaïque",
+            imageName: nil,
+            siteWeb: nil
+        ),
+        
+        Auteur(
+            id: "milo-type",
+            nom: "Milo Type",
+            age: 37,
+            origines: "Belgique",
+            styleDePredilection: "Calligraphie",
+            imageName: nil,
+            siteWeb: nil
+        ),
+        
+        Auteur(
+            id: "luna-pixel",
+            nom: "Luna Pixel",
+            age: 31,
+            origines: "Espagne",
+            styleDePredilection: "Invaders",
+            imageName: nil,
+            siteWeb: nil
+        ),
+        
+        Auteur(
+            id: "noir-pochoir",
+            nom: "Noir Pochoir",
+            age: nil,
+            origines: "France",
+            styleDePredilection: "Stencil",
+            imageName: nil,
+            siteWeb: nil
+        ),
+        
+        Auteur(
+            id: "sora-mural",
+            nom: "Sora Mural",
+            age: 42,
+            origines: "Japon",
+            styleDePredilection: "Mural",
+            imageName: nil,
+            siteWeb: nil
         )
     ]
     
@@ -197,6 +246,149 @@ enum MockData {
                 ville: "Marseille",
                 latitude: 43.3102,
                 longitude: 5.3895
+            )
+        ),
+        Oeuvre(
+            id: "renard-urbain",
+            nom: "Renard urbain",
+            description: "« Renard urbain » est une fresque colorée représentant un animal sauvage dans un décor de ville. L’œuvre joue sur le contraste entre nature et espace urbain.",
+            imageName: "placeholder",
+            type: .mural,
+            condition: "Bonne",
+            date: DateHelper(2023, 4, 12),
+            auteurID: "kitsune-jolene",
+            localisation: Localisation(
+                adresse: "Rue Sainte-Catherine",
+                codePostal: "33000",
+                ville: "Bordeaux",
+                latitude: 44.8378,
+                longitude: -0.5792
+            )
+        ),
+        
+        Oeuvre(
+            id: "chat-mosaique",
+            nom: "Chat mosaïque",
+            description: "« Chat mosaïque » est une intervention urbaine composée de fragments colorés. Son format discret invite à observer les détails cachés de la ville.",
+            imageName: "placeholder",
+            type: .mosaique,
+            condition: "Bonne",
+            date: DateHelper(2020, 7, 5),
+            auteurID: "nina-koral",
+            localisation: Localisation(
+                adresse: "Rue Mercière",
+                codePostal: "69002",
+                ville: "Lyon",
+                latitude: 45.7640,
+                longitude: 4.8357
+            )
+        ),
+        
+        Oeuvre(
+            id: "lettres-orange",
+            nom: "Lettres orange",
+            description: "« Lettres orange » transforme l’écriture en composition visuelle. Les formes typographiques deviennent des gestes graphiques qui donnent du rythme à la façade.",
+            imageName: "placeholder",
+            type: .calligraphie,
+            condition: "Bonne",
+            date: DateHelper(2022, 9, 18),
+            auteurID: "milo-type",
+            localisation: Localisation(
+                adresse: "Rue de la République",
+                codePostal: "31000",
+                ville: "Toulouse",
+                latitude: 43.6047,
+                longitude: 1.4442
+            )
+        ),
+        
+        Oeuvre(
+            id: "pixel-cafe",
+            nom: "Pixel Café",
+            description: "« Pixel Café » reprend les codes du pixel art dans un format urbain. L’œuvre évoque les univers numériques et transforme la promenade en chasse aux détails.",
+            imageName: "placeholder",
+            type: .invaders,
+            condition: "Moyenne",
+            date: DateHelper(2019, 11, 2),
+            auteurID: "luna-pixel",
+            localisation: Localisation(
+                adresse: "Rue du Taur",
+                codePostal: "31000",
+                ville: "Toulouse",
+                latitude: 43.6081,
+                longitude: 1.4417
+            )
+        ),
+        
+        Oeuvre(
+            id: "portrait-bleu",
+            nom: "Portrait bleu",
+            description: "« Portrait bleu » est une œuvre murale centrée sur un visage expressif. Le choix des tons froids donne à la composition une atmosphère calme et introspective.",
+            imageName: "placeholder",
+            type: .mural,
+            condition: "Bonne",
+            date: DateHelper(2021, 3, 22),
+            auteurID: "jdl",
+            localisation: Localisation(
+                adresse: "Rue Masséna",
+                codePostal: "59000",
+                ville: "Lille",
+                latitude: 50.6292,
+                longitude: 3.0573
+            )
+        ),
+        
+        Oeuvre(
+            id: "pochoir-nuit",
+            nom: "Pochoir de nuit",
+            description: "« Pochoir de nuit » utilise le stencil pour représenter une silhouette mystérieuse. L’œuvre repose sur une lecture rapide et directe.",
+            imageName: "placeholder",
+            type: .stencil,
+            condition: "Bonne",
+            date: DateHelper(2017, 12, 9),
+            auteurID: "noir-pochoir",
+            localisation: Localisation(
+                adresse: "Rue Esquermoise",
+                codePostal: "59000",
+                ville: "Lille",
+                latitude: 50.6366,
+                longitude: 3.0635
+            )
+        ),
+        
+        Oeuvre(
+            id: "visage-halftone",
+            nom: "Visage halftone",
+            description: "« Visage halftone » joue avec les points, les contrastes et la répétition graphique pour créer un portrait urbain proche de l’image imprimée.",
+            imageName: "placeholder",
+            type: .harlftone,
+            condition: "Bonne",
+            date: DateHelper(2024, 1, 14),
+            auteurID: "kan-dmv",
+            localisation: Localisation(
+                adresse: "Cours Victor Hugo",
+                codePostal: "33000",
+                ville: "Bordeaux",
+                latitude: 44.8333,
+                longitude: -0.5715
+            )
+        ),
+        
+        Oeuvre(
+            id: "oiseaux-du-quartier",
+            nom: "Oiseaux du quartier",
+            description: "« Oiseaux du quartier » est une fresque murale lumineuse qui donne une impression de mouvement et apporte une respiration visuelle dans l’espace urbain.",
+            imageName: "placeholder",
+            type: .mural,
+            condition: "Bonne",
+            date: DateHelper(2023, 6, 30),
+            auteurID: "sora-mural",
+            localisation: Localisation(
+                adresse: "Rue des Trois Frères Barthélémy",
+                codePostal: "13006",
+                ville: "Marseille",
+                latitude: 43.2935,
+                longitude: 5.3850
             )
         )/*,
           
