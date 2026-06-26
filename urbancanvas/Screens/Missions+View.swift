@@ -46,6 +46,11 @@ struct Missions_View: View {
 
         }
         .background(.bgGray)
+        .safeAreaInset(edge: .bottom) {
+            if !missionStore.aUneMissionEnCours {
+                progressionGlobaleView
+            }
+        }
         .navigationBarTitleDisplayMode(missionStore.aUneMissionEnCours ? .large : .inline)
         .navigationTitle(navTitle)
         .navigationSubtitle(
@@ -81,13 +86,26 @@ struct Missions_View: View {
             }
             
             if let rapportMission = missionStore.rapportMission {
-                Text(rapportMission)
-                    .font(.subheadline)
-                    .multilineTextAlignment(.center)
-                    .padding()
-                    .frame(maxWidth: .infinity)
-                    .background(.background)
-                    .clipShape(.rect(cornerRadius: 16))
+                HStack(spacing: 12) {
+                    Gauge(
+                        value: Double(missionStore.progress),
+                        in: 0...Double(max(missionStore.total, 1))
+                    ) {
+                        Image(systemName: "flag.checkered")
+                    } currentValueLabel: {
+                        Text("\(missionStore.progress)/\(missionStore.total)")
+                            .fontWeight(.bold)
+                    }
+                    .gaugeStyle(.accessoryCircularCapacity)
+                    .tint(.orangeSecondary)
+                    
+                    Text(rapportMission)
+                        .font(.subheadline)
+                }
+                .padding()
+                .frame(maxWidth: .infinity)
+                .background(.background)
+                .clipShape(.rect(cornerRadius: 16))
             }
             
             if missionStore.peutGenererMission {
@@ -168,14 +186,26 @@ struct Missions_View: View {
                     .symbolEffect(.bounce, value: missionStore.missionTerminee)
                 
                 VStack(spacing: 8) {
-                    Text("Mission terminée !")
+                    Text("Bravo !")
                         .font(.largeTitle)
                         .fontWeight(.bold)
                     
-                    Text("Mission réussie : ^[\(missionStore.total) œuvre urbaine](inflect: true) découverte.")
-                        .font(.title3)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
+                    HStack {
+                        Gauge(value: Double(missionStore.total), in: 0...Double(max(missionStore.total, 1))) {
+                            Image(systemName: "trophy.fill")
+                        } currentValueLabel: {
+                            Text("\(missionStore.total)/\(missionStore.total)")
+                                .fontWeight(.bold)
+                        }
+                        .gaugeStyle(.accessoryCircularCapacity)
+                        .tint(.orangeSecondary)
+                        
+                        Text("Mission réussie : ^[\(missionStore.total) œuvre urbaine](inflect: true) découverte.")
+                            .font(.title3)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    
                 }
             }
             
@@ -243,6 +273,30 @@ struct Missions_View: View {
         .padding(24)
         .padding(.top, 40)
         .frame(maxWidth: .infinity)
+    }
+    
+    private var progressionGlobaleView: some View {
+        VStack(alignment: .center, spacing: 8) {
+            Gauge(
+                value: Double(missionStore.oeuvresDecouvertes),
+                in: 0...Double(missionStore.totalOeuvres)
+            ) {
+                Label("Progression globale", systemImage: "flag.checkered")
+            } currentValueLabel: {
+                Text("\(missionStore.pourcentageProgressionGlobale) %")
+            }
+            .gaugeStyle(.linearCapacity)
+            .tint(.orangeSecondary)
+            
+            Text(missionStore.texteProgressionGlobale)
+                .font(.caption)
+                .foregroundStyle(.textSecondary)
+        }
+        .padding()
+        .background(.background)
+        .clipShape(.rect(cornerRadius: 20))
+        .padding(.horizontal)
+        .padding(.bottom, 8)
     }
 }
 
