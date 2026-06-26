@@ -33,10 +33,19 @@ struct OeuvreDetaille_View: View {
                 
                 VStack(alignment: .leading, spacing: 20) {
                     
-                    Text(oeuvre.nom)
-                        .font(.title2)
-                        .fontWeight(.bold)
-                        .foregroundStyle(.accent)
+                    HStack(spacing: 8) {
+                        Text(oeuvre.nom)
+                            .font(.title2)
+                            .fontWeight(.bold)
+                            .foregroundStyle(.accent)
+                        
+                        if oeuvre.estDecouverte {
+                            Image(systemName: "star.fill")
+                                .foregroundStyle(.yellow)
+                                .font(.title3)
+                                .symbolEffect(.bounce, value: oeuvre.estDecouverte)
+                        }
+                    }
                     
                     Text(oeuvre.description)
                         .font(.footnote)

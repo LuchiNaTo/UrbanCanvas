@@ -57,7 +57,7 @@ struct SheetOeuvre_View: View {
                     Image(systemName: "arrow.forward")
                 }
                 .tint(.orangeSecondary)
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.glassProminent)
 
             }
         }
@@ -69,7 +69,7 @@ struct SheetOeuvre_View: View {
 
 #Preview {
     NavigationStack {
-        SheetOeuvre_View(oeuvre: MockData.oeuvres[1])
+        SheetOeuvre_View(oeuvre: MockData.oeuvres[6])
     }
     
     
